@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Life</title>
+<style>
+body {
+  background: #151320;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+h1 { color: #b49aff; }
+button {
+  background: #7954c9;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>Anime Life</h1>
+<p>Dein Abenteuer beginnt!</p>
+<h2 id="level">Level 1</h2>
+<p id="xp">0 XP</p>
+<button onclick="addXP()">Testaufgabe abschließen</button>
+<script>
+let xp = Number(localStorage.getItem("xp")) || 0;
+function update() {
+  document.getElementById("xp").textContent = xp + " XP";
+  document.getElementById("level").textContent =
+    "Level " + (Math.floor(xp / 100) + 1);
+}
+function addXP() {
+  xp += 20;
+  localStorage.setItem("xp", xp);
+  update();
+}
+update();
+</script>
+</body>
+</html>
